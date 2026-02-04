@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Valentine ❤️</title>
+
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: #2b1b1b;
+    }
+
+    .container{
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 18px;
+    }
+
+    .card{
+      background: rgba(255,255,255,0.55);
+      backdrop-filter: blur(10px);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+      border: 1px solid rgba(255,255,255,0.4);
+      margin-top: 18px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero{
+      text-align: center;
+      padding: 28px 16px;
+    }
+
+    h1{
+      font-size: 34px;
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+
+    .sub{
+      font-size: 16px;
+      opacity: 0.85;
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    .nameTag{
+      display: inline-block;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.6);
+      font-weight: bold;
+      margin-top: 10px;
+    }
+
+    .btnRow{
+      display:flex;
+      gap: 12px;
+      justify-content:center;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    button{
+      border: none;
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-size: 15px;
+      cursor: pointer;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.10);
+      transition: transform 0.15s ease;
+    }
+    button:active{transform: scale(0.98);}
+
+    .btnPrimary{
+      background: #ff2e63;
+      color: white;
+    }
+    .btnSoft{
+      background: rgba(255,255,255,0.75);
+      color: #2b1b1b;
+    }
+
+    .sectionTitle{
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .letter{
+      font-size: 16px;
+      line-height: 1.75;
+      opacity: 0.95;
+    }
+
+    .small{
+      margin-top: 10px;
+      font-size: 13px;
+      opacity: 0.75;
+    }
+
+    /* Gallery */
+    .gallery{
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .photo{
+      border-radius: 18px;
+      overflow: hidden;
+      background: rgba(255,255,255,0.5);
+      border: 1px solid rgba(255,255,255,0.35);
+      height: 170px;
+      position: relative;
+    }
+    .photo img{
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display:block;
+    }
+    .photo span{
+      position:absolute;
+      bottom: 10px;
+      left: 10px;
+      right: 10px;
+      background: rgba(0,0,0,0.35);
+      color: white;
+      padding: 6px 10px;
+      border-radius: 12px;
+      font-size: 13px;
+      backdrop-filter: blur(6px);
+    }
+
+    /* Floating hearts */
+    .heart{
+      position: fixed;
+      bottom: -20px;
+      font-size: 18px;
+      animation: floatUp linear forwards;
+      opacity: 0.9;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    @keyframes floatUp{
+      0%{transform: translateY(0) scale(1); opacity: 0;}
+      10%{opacity: 1;}
+      100%{transform: translateY(-110vh) scale(1.8); opacity: 0;}
+    }
+
+    /* Modal */
+    .modalWrap{
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.35);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 99;
+    }
+    .modal{
+      width: 100%;
+      max-width: 520px;
+      background: rgba(255,255,255,0.85);
+      border-radius: 22px;
+      padding: 18px;
+      border: 1px solid rgba(255,255,255,0.4);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+      backdrop-filter: blur(10px);
+    }
+    .modal h2{
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+    .modal p{
+      line-height: 1.7;
+      font-size: 16px;
+      opacity: 0.95;
+      white-space: pre-line;
+    }
+    .closeBtn{
+      margin-top: 14px;
+      width: 100%;
+      background: #111;
+      color: white;
+    }
+
+    footer{
+      text-align:center;
+      margin: 18px 0 26px;
+      opacity: 0.75;
+      font-size: 13px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <div class="card hero">
+      <h1>Happy Valentine’s Day Astha :) ❤️</h1>
+
+      <div class="sub">
+        Muskurake padhna 😌💗<br/>
+        (Because this is made only for you, Piku.)
+      </div>
+
+      <div class="nameTag">
+        From: <span id="fromName"></span> → To: <span id="toName"></span>
+      </div>
+
+      <div class="btnRow">
+        <button class="btnPrimary" onclick="openModal('love')">Open 💌</button>
+        <button class="btnSoft" onclick="openModal('line')">My Favorite Line 🫶</button>
+        <button class="btnSoft" onclick="surprise()">Tap for Surprise ✨</button>
+      </div>
+
+      <div class="small">
+        Tip: Tap the buttons 😌
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="sectionTitle">📸 Our Moments</div>
+      <div class="sub" style="margin-bottom:10px;">
+        (These are our little memories 💗)
+      </div>
+
+      <div class="gallery">
+        <div class="photo">
+          <img src="photo1.jpg" alt="photo 1">
+          <span>My favorite smile ❤️</span>
+        </div>
+
+        <div class="photo">
+          <img src="photo2.jpg" alt="photo 2">
+          <span>You feel like home 🫶</span>
+        </div>
+
+        <div class="photo">
+          <img src="photo3.jpg" alt="photo 3">
+          <span>My calm, my love ✨</span>
+        </div>
+
+        <div class="photo">
+          <img src="photo4.jpg" alt="photo 4">
+          <span>Forever kind of us 💍</span>
+        </div>
+      </div>
+
+      <div class="small">
+        IMPORTANT: Photos must be named photo1.jpg photo2.jpg photo3.jpg photo4.jpg
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="sectionTitle">💌 For You</div>
+
+      <div class="letter">
+        Ahh to be honest I don't actually have any words to say because you're every lovely word i could possibly think of,
+        You remember one day I asked you about your insecurities and one thing you said was about your Voice but Sach batau Astha tumhari awaaz k elawa mujhe baaki sab Noise Pollution lagta hai,
+        mujhe toh lagta hai koi mera dil khaega toh usse tumhara swaad aaega,
+        I read it somewhere that in the right eyes you'll always be a art I don't know main woh sahi Nazar hoon ki nahi but for me you have always felt like an art,
+        I know all of this is a little corny and I never thought also ki Main kisi k liye yeh karunga but tumhare liye ho sakta hai kyuki khubsurati dusri cheez hai pehli aap ho...😄
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="sectionTitle">🌙 A Small Promise</div>
+      <div class="letter">
+        I’ll always respect you, protect your heart, and be proud of you.
+        <br/>
+        And I’ll always choose you — again and again. 💗
+      </div>
+    </div>
+
+    <footer>
+      Made by Bitti for Piku 💗
+    </footer>
+
+  </div>
+
+  <!-- Modal -->
+  <div class="modalWrap" id="modalWrap">
+    <div class="modal">
+      <h2 id="modalTitle">Title</h2>
+      <p id="modalText">Text</p>
+      <button class="closeBtn" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+
+  <script>
+    const FROM_NAME = "Rishav (Bitti)";
+    const TO_NAME = "Astha (Piku)";
+
+    document.getElementById("fromName").innerText = FROM_NAME;
+    document.getElementById("toName").innerText = TO_NAME;
+
+    const modalData = {
+      love: {
+        title: "💌",
+        text:
+`Astha…
+I swear you’re the softest part of my life.
+
+Even when I don’t say much,
+you still understand everything.
+
+Happy Valentine’s Day, Piku ❤️`
+      },
+      line: {
+        title: "🫶",
+        text:
+`“Tumhari awaaz ke elawa mujhe baaki sab Noise Pollution lagta hai.” ❤️`
+      }
+    };
+
+    function openModal(key){
+      document.getElementById("modalTitle").innerText = modalData[key].title;
+      document.getElementById("modalText").innerText = modalData[key].text;
+      document.getElementById("modalWrap").style.display = "flex";
+    }
+
+    function closeModal(){
+      document.getElementById("modalWrap").style.display = "none";
+    }
+
+    function surprise(){
+      for(let i=0;i<22;i++){
+        setTimeout(makeHeart, i*60);
+      }
+    }
+
+    function makeHeart(){
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      const hearts = ["❤️","💖","💘","💕","💗","✨","🫶"];
+      heart.innerText = hearts[Math.floor(Math.random()*hearts.length)];
+
+      heart.style.left = Math.random()*100 + "vw";
+      heart.style.animationDuration = (3 + Math.random()*3) + "s";
+      heart.style.fontSize = (16 + Math.random()*18) + "px";
+
+      document.body.appendChild(heart);
+
+      setTimeout(()=>{
+        heart.remove();
+      }, 6000);
+    }
+
+    setInterval(()=>{
+      if(Math.random() < 0.30) makeHeart();
+    }, 900);
+  </script>
+
+</body>
+</html>
